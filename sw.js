@@ -1,6 +1,6 @@
 // Keeps the app's own files on the phone, so demo mode opens without internet.
 // Increase VERSION whenever a file changes.
-const VERSION = 'v10';
+const VERSION = 'v11';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/logic.js', 'js/services.js', 'js/icons.js', 'js/demo.js', 'js/app.js',
   'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-512.png', 'assets/sample-prescription.png',
   'assets/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2', 'assets/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2',

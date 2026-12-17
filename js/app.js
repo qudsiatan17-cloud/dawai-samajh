@@ -694,6 +694,43 @@
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (state && !state.demo) S.Store.getFile('prescription').then((b) => { if (b && !photo) setPhoto(b); }).catch(() => {});
-  home();
-  tick();
+
+  /* ---------- opening ----------
+     The capsule closes on a full screen, then the screen shrinks into the card on the first page.
+     A tap skips it. It does not play when a medicine is due: the reminder comes first. */
+  function opening() {
+    const now = new Date();
+    if (state && state.ready && L.SLOTS.some((s) => L.slotStatus(state, s, now) === 'due')) { home(); tick(); return; }
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const name = el('div', { class: 'splash-name' }, el('b', {}, 'دوائی سمجھ'), el('span', {}, 'دوا صحیح، وقت پر'));
+    const box = el('div', { id: 'splash', icon: Art.hero() }, name);
+    document.body.append(box);
+    let left = false;
+    const leave = () => {
+      if (left) return;
+      left = true;
+      home(); tick();
+      const card = document.querySelector('.hero');
+      if (calm || !card || !box.animate) { box.remove(); return; }
+      screen.className = '';
+      const c = card.getBoundingClientRect();
+      const to = card.querySelector('svg').getBoundingClientRect();
+      const art = box.querySelector('svg');
+      const from = art.getBoundingClientRect();
+      const how = { duration: 700, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'forwards' };
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      box.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' },
+        { clipPath: 'inset(' + [c.top, w - c.right, Math.max(0, h - c.bottom), c.left].map((v) => v + 'px').join(' ') + ' round 28px)' }], how);
+      art.animate([{ transform: 'none' }, { transform: 'translate(' + (to.left + to.width / 2 - from.left - from.width / 2) + 'px,' +
+        (to.top + to.height / 2 - from.top - from.height / 2) + 'px) scale(' + to.width / from.width + ')' }], how);
+      name.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
+      box.style.pointerEvents = 'none';
+      setTimeout(() => { box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }); }, 690);
+      setTimeout(() => box.remove(), 880);
+    };
+    box.addEventListener('click', leave);
+    setTimeout(leave, calm ? 1200 : 2600);
+  }
+  opening();
 })();

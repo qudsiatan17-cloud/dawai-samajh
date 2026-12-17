@@ -67,6 +67,6 @@ assets/                  fonts, icon, sample prescription picture
 tests/logic.test.js      tests; run with: node tests/logic.test.js
 ```
 
-**Design:** the first screen is a capsule whose two halves join. Morning, afternoon and night each have their own light, so a person who cannot read still knows the time. Movement shows what is happening (a voice is speaking, the paper is being read, the answer was right). It switches off for people who turn off animations on their phone. To change the colour, write `data-look="plum"` or `data-look="black"` in the `<html>` line of `index.html`.
+**Design:** the app opens with a capsule whose two halves join. Tap to skip it. Morning, afternoon and night each have their own light, so a person who cannot read still knows the time. Movement shows what is happening (a voice is speaking, the paper is being read, the answer was right). It switches off for people who turn off animations on their phone. To change the colour, write `data-look="plum"` or `data-look="black"` in the `<html>` line of `index.html`.
 
 Built with HTML, CSS and JavaScript, with no framework and nothing to install. Fonts: Noto Nastaliq Urdu and Noto Sans (SIL Open Font License).
